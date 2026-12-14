@@ -1,9 +1,20 @@
-//src/hooks/useAuth.js
-
+/*
+ * Custom hook for accessing authentication context in the MMS application.
+ */
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 
 export const useAuth = () => {
-    return useContext(AuthContext);
+
+    const context = useContext(AuthContext);
+
+    if (context === undefined) {
+        throw new Error("useAuth must be used within an AuthProvider");
+    }
+
+    return context;
 };
+
+export default useAuth;
+
 

@@ -15,7 +15,13 @@ export default function useDebounce(value, delay = 500) {
 	const [debouncedValue, setDebouncedValue] = useState(value);
 
 	useEffect(() => {
-		const timeout = setTimeout(() => setDebouncedValue(value), delay);
+		const timeoutDelay = Math.max(0, Number(delay) || 0);
+		const timeout = setTimeout(() => {
+			setDebouncedValue((currentValue) =>
+				Object.is(currentValue, value) ? currentValue : value
+			);
+		}, timeoutDelay);
+
 		return () => clearTimeout(timeout);
 	}, [value, delay]);
 
