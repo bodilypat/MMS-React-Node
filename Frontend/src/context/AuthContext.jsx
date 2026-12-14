@@ -1,7 +1,10 @@
-//src/context/AuthContext.jsx 
+/* 
+ * src/context/AuthContext.jsx 
+ * Custom context for managing authentication state in the MMS application. 
+ */
 
 import React, { createContext, useState, useEffect } from 'react';
-import { login as loginService, register as registerService, logout as logoutService } from '../services/authService';
+import { login as loginService, register as registerService } from '../services/authService';
 
 // Create AuthContext
 export const AuthContext = createContext();
