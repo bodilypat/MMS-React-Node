@@ -1,0 +1,167 @@
+/*
+  Forms CSS for MMS-React-Node Frontend
+  src/styles/forms.css
+*/
+
+/* Form Container */
+
+.form-container {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 24px);
+  background-color: var(--component-muted, #f7f7f7);
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  box-sizing: border-box;
+}
+
+/* Form Elements */
+/* Input Fields */
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;
+  padding: clamp(8px, 1.5vw, 12px);
+  margin-bottom: 16px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+/* Buttons */
+
+.form-container button {
+  padding: clamp(8px, 1.5vw, 12px) clamp(16px, 2vw, 24px);
+  border: none;
+  border-radius: 8px;
+  background-color: var(--component-primary, #007bff);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.form-container button:hover {
+  background-color: var(--component-primary-hover, #0056b3);
+}   
+
+/* Form Labels */
+
+.form-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--component-text, #333);
+}
+
+/* Error Messages */
+
+.form-container .error-message {
+  color: var(--component-error, #ff4d4f);
+  font-size: 0.875rem;
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+/* Success Messages */
+
+.form-container .success-message {
+  color: var(--component-success, #52c41a);
+  font-size: 0.875rem;
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+/* Helper Classes */
+
+.form-container .hidden {
+  display: none;
+}
+
+/* Utility Classes */
+
+.form-container .text-center {
+  text-align: center;
+}
+
+.form-container .text-right {
+  text-align: right;
+}   
+
+/* Additional Utility Classes */
+
+.form-container .text-left {
+  text-align: left;
+}
+
+/* Margin Utility Classes */
+
+.form-container .mb-0 {
+  margin-bottom: 0 !important;
+}
+
+.form-container .mt-0 {
+  margin-top: 0 !important;
+}
+
+.form-container .mb-16 {
+  margin-bottom: 16px !important;
+}
+
+.form-container .mt-16 {
+  margin-top: 16px !important;
+}
+
+.form-container .mb-8 {
+  margin-bottom: 8px !important;
+}
+
+.form-container .mt-8 {
+  margin-top: 8px !important;
+}
+
+.form-container .mb-4 {
+  margin-bottom: 4px !important;
+}
+
+.form-container .mt-4 {
+  margin-top: 4px !important;
+}
+
+.form-container .mb-2 {
+  margin-bottom: 2px !important;
+}
+
+.form-container .mt-2 {
+  margin-top: 2px !important;
+}
+
+.form-container .mb-1 {
+  margin-bottom: 1px !important;
+}
+
+.form-container .mt-1 {
+  margin-top: 1px !important;
+}
+
+.form-container .mb-0-5 {
+  margin-bottom: 0.5px !important;
+}
+
+.form-container .mt-0-5 {
+  margin-top: 0.5px !important;
+}
+
+.form-container .mb-0-25 {
+  margin-bottom: 0.25px !important;
+}
+
+.form-container .mt-0-25 {
+  margin-top: 0.25px !important;
+}
+
+
