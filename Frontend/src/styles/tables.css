@@ -1,0 +1,55 @@
+/* 
+  Tables CSS for MMS-React-Node Frontend
+  src/styles/tables.css
+*/
+
+/* Table Container */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 24px);
+  background-color: var(--component-muted, #f7f7f7);
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  box-sizing: border-box;
+}
+
+/* Table Styles */
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container table th,
+.table-container table td {
+    padding: clamp(8px, 1.5vw, 12px);
+    border: 1px solid rgb(0 0 0 / 8%);
+    text-align: left;
+}
+
+.table-container table th {
+    background-color: var(--component-muted, #f7f7f7);
+    font-weight: 600;
+}
+
+.table-container table tr:nth-child(even) {
+    background-color: var(--component-muted-alt, #f1f1f1);
+}
+
+.table-container table tr:hover {
+    background-color: var(--component-muted-hover, #e0e0e0);
+}
+
+/* Responsive Table */
+
+.table-container table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+
