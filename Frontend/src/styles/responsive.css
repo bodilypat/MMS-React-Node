@@ -1,0 +1,52 @@
+/* 
+  Responsive CSS for MMS-React-Node Frontend
+  src/styles/responsive.css
+*/
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+    .table-container {
+        padding: clamp(8px, 4vw, 16px);
+    }
+    .table-container table th,
+    .table-container table td {
+        padding: clamp(4px, 2vw, 8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .table-container {
+        padding: clamp(4px, 6vw, 12px);
+    }
+    .table-container table th,
+    .table-container table td {
+        padding: clamp(2px, 3vw, 6px);
+    }
+}
+
+@media (max-width: 360px) {
+    .table-container {
+        padding: clamp(2px, 8vw, 8px);
+    }
+    .table-container table th,
+    .table-container table td {
+        padding: clamp(1px, 4vw, 4px);
+    }
+}
+
+@media (max-width: 320px) {
+    .table-container {
+        padding: clamp(1px, 10vw, 6px);
+    }
+    .table-container table th,
+    .table-container table td {
+        padding: clamp(1px, 5vw, 3px);
+    }
+}
+
+
+
+
+
+
