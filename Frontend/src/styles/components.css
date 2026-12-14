@@ -1,69 +1,134 @@
-/* src/styles/components.css  */
+/*
+  Components CSS for MMS-React-Node Frontend
+  src/styles/components.css
+ */
 
-/* Header  */
-.header {
-  background-color: #4CAF50;
-  color: white;
-  padding: 20px;
-  text-align: center;
+:root {
+  --component-primary: #2e7d32;
+  --component-primary-dark: #1b5e20;
+  --component-warning: #a65300;
+  --component-error: #c62828;
+  --component-info: #1565c0;
+  --component-text: #1f2937;
+  --component-muted: #f1f1f1;
 }
+
+/* Header */
+.header {
+  background-color: var(--component-primary);
+  color: #fff;
+  padding: clamp(16px, 4vw, 24px);
+  text-align: center;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
 .header h1 {
   margin: 0;
+  line-height: 1.2;
 }
-/* Sidebar  */
+
+/* Sidebar */
 .sidebar {
   width: 200px;
-  background-color: #f1f1f1;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--component-muted);
   padding: 20px;
-  height: 100vh;
 }
+
 .sidebar a {
   display: block;
-  color: black;
-  padding: 10px;
+  color: var(--component-text);
+  padding: 10px 12px;
+  border-radius: 6px;
   text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
 }
+
 .sidebar a:hover {
-  background-color: #ddd;
+  background-color: #e5e7eb;
 }
+
+.sidebar a:focus-visible {
+  outline: 2px solid var(--component-primary-dark);
+  outline-offset: 2px;
+}
+
+.sidebar a.active {
+  background-color: var(--component-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
 /* Footer */
 .footer {
-  background-color: #4CAF50;
-  color: white;
-  text-align: center;
-  padding: 10px;
   position: fixed;
-  width: 100%;
+  right: 0;
   bottom: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--component-primary);
+  color: #fff;
+  text-align: center;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
 }
+
 /* Notification */
 .notification {
-  background-color: #ff9800;
-  color: white;
+  background-color: var(--component-warning);
+  color: #fff;
   padding: 15px;
   margin: 10px 0;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
 }
+
 .notification.success {
-  background-color: #4CAF50;
+  background-color: var(--component-primary);
 }
+
 .notification.error {
-  background-color: #f44336;
+  background-color: var(--component-error);
 }
+
 .notification.info {
-  background-color: #2196F3;
+  background-color: var(--component-info);
 }
+
 /* Loader */
 .loader {
-  border: 16px solid #f3f3f3;
-  border-top: 16px solid #3498db;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 5px solid #e5e7eb;
+  border-top-color: var(--component-info);
   border-radius: 50%;
-  width: 120px;
-  height: 120px;
-  animation: spin 2s linear infinite;
+  animation: spin 800ms linear infinite;
 }
+
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+  }
+
+  .sidebar a {
+    transition: none;
+  }
 }
 
 
