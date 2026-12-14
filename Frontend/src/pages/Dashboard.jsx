@@ -25,8 +25,8 @@ const Dashboard = () => {
                 }
 
                 const data = await response.json();
-                setStats(Array.isArray(data.stats) ? data.stats : []);
-                setAppointments(Array.isArray(data.appointments) ? data.appointments : []);
+                setStats(Array.isArray(data?.stats) ? data.stats : []);
+                setAppointments(Array.isArray(data?.appointments) ? data.appointments : []);
             } catch (loadError) {
                 if (loadError.name !== 'AbortError') {
                     setError(loadError.message || 'Unable to load dashboard data');
@@ -43,7 +43,7 @@ const Dashboard = () => {
     }, []);
 
     return (
-        <main className="dashboard-page" aria-labelledby="dashboard-title">
+        <main className="dashboard-page" aria-labelledby="dashboard-title" aria-busy={isLoading}>
             <header className="dashboard-header">
                 <div>
                     <p className="dashboard-eyebrow">Overview</p>
@@ -91,18 +91,27 @@ const Dashboard = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {appointments.map((appointment) => (
-                                <tr key={`${appointment.time}-${appointment.patient}`}>
-                                    <td>{appointment.time}</td>
-                                    <td>{appointment.patient}</td>
-                                    <td>{appointment.type}</td>
-                                    <td>
-                                        <span className={`status-badge status-${appointment.status.toLowerCase()}`}>
-                                            {appointment.status}
-                                        </span>
-                                    </td>
+                            {appointments.length === 0 ? (
+                                <tr>
+                                    <td colSpan="4">No appointments scheduled for today.</td>
                                 </tr>
-                            ))}
+                            ) : appointments.map((appointment, index) => {
+                                const status = String(appointment.status || 'Unknown');
+                                const statusClass = status.toLowerCase().replace(/[^a-z0-9-]/g, '');
+
+                                return (
+                                    <tr key={appointment.id ?? `${appointment.time}-${appointment.patient}-${index}`}>
+                                        <td>{appointment.time}</td>
+                                        <td>{appointment.patient}</td>
+                                        <td>{appointment.type}</td>
+                                        <td>
+                                            <span className={`status-badge status-${statusClass}`}>
+                                                {status}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>

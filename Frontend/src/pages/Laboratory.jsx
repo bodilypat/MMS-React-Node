@@ -3,24 +3,26 @@
  */
 import React from 'react';
 
-const Laboratory = ({ tests = [], loading = false, error = '', onAddTest }) => {
+const formatDate = (value) => {
+    if (!value) return 'Not set';
+
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+};
+
+const Laboratory = ({ tests = [], loading = false, error = '', onAddTest, onRetry }) => {
     const records = Array.isArray(tests)
         ? tests.filter((test) => test && typeof test === 'object')
         : [];
-    const errorMessage = typeof error === 'string' ? error : error?.message;
-
-    const formatDate = (value) => {
-        if (!value) return 'Not set';
-
-        const date = new Date(value);
-        return Number.isNaN(date.getTime())
-            ? value
-            : date.toLocaleDateString(undefined, {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric'
-            });
-    };
+    const errorMessage = typeof error === 'string'
+        ? error
+        : error?.message;
 
     return (
         <main className="laboratory-page page-shell" aria-labelledby="laboratory-title">
@@ -62,6 +64,11 @@ const Laboratory = ({ tests = [], loading = false, error = '', onAddTest }) => {
                     <div className="laboratory-state laboratory-error" role="alert">
                         <h3>Unable to load laboratory tests</h3>
                         <p>{errorMessage}</p>
+                        {onRetry && (
+                            <button type="button" className="secondary-button" onClick={onRetry}>
+                                Retry
+                            </button>
+                        )}
                     </div>
                 ) : records.length === 0 ? (
                     <div className="laboratory-state laboratory-empty">

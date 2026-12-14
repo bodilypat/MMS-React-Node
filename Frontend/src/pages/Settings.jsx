@@ -6,27 +6,47 @@ import React, { useState } from "react";
 const Settings = () => {
   const [activeSection, setActiveSection] = useState("profile");
   const [saved, setSaved] = useState(false);
-  const [profile, setProfile] = useState({
-    name: "",
-    email: "",
-    phone: "",
-  });
+  const [profile, setProfile] = useState({ name: "", email: "", phone: "" });
   const [notifications, setNotifications] = useState({
-    appointments: false,
-    prescriptions: false,
+    appointments: true,
+    prescriptions: true,
     reports: false,
   });
+  const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
+  const [passwordError, setPasswordError] = useState("");
 
   const handleSave = (event) => {
     event?.preventDefault();
     setSaved(true);
-    window.setTimeout(() => setSaved(false), 2500);
+    window.clearTimeout(handleSave.timer);
+    handleSave.timer = window.setTimeout(() => setSaved(false), 2500);
+  };
+
+  const handlePasswordUpdate = (event) => {
+    event.preventDefault();
+
+    if (!passwords.current || !passwords.next || !passwords.confirm) {
+      setPasswordError("Please complete all password fields.");
+      return;
+    }
+    if (passwords.next !== passwords.confirm) {
+      setPasswordError("New passwords do not match.");
+      return;
+    }
+    if (passwords.next.length < 8) {
+      setPasswordError("Your new password must be at least 8 characters.");
+      return;
+    }
+
+    setPasswordError("");
+    setPasswords({ current: "", next: "", confirm: "" });
+    handleSave();
   };
 
   const sections = [
-    { id: "profile", label: "Profile", icon: "👤" },
-    { id: "notifications", label: "Notifications", icon: "🔔" },
-    { id: "security", label: "Security", icon: "🔒" },
+    { id: "profile", label: "Profile", icon: "👤", detail: "Personal information" },
+    { id: "notifications", label: "Notifications", icon: "🔔", detail: "Alert preferences" },
+    { id: "security", label: "Security", icon: "🔒", detail: "Password and access" },
   ];
 
   return (
@@ -36,39 +56,53 @@ const Settings = () => {
           <p style={styles.eyebrow}>Account</p>
           <h1 style={styles.title}>Settings</h1>
         </div>
-        {saved && <div style={styles.saved}>✓ Changes saved</div>}
+        {saved && (
+          <div role="status" aria-live="polite" style={styles.saved}>
+            <span aria-hidden="true" style={styles.savedIcon}>✓</span>
+            Changes saved
+          </div>
+        )}
       </header>
 
       <div style={styles.layout}>
         <aside style={styles.sidebar} aria-label="Settings sections">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => setActiveSection(section.id)}
-              style={
-                activeSection === section.id
-                  ? { ...styles.navButton, ...styles.navButtonActive }
-                  : styles.navButton
-              }
-            >
-              <span aria-hidden="true">{section.icon}</span>
-              {section.label}
-            </button>
-          ))}
+          {sections.map((section) => {
+            const active = activeSection === section.id;
+            return (
+              <button
+                key={section.id}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => setActiveSection(section.id)}
+                style={active ? { ...styles.navButton, ...styles.navButtonActive } : styles.navButton}
+              >
+                <span aria-hidden="true" style={active ? { ...styles.navIcon, ...styles.navIconActive } : styles.navIcon}>
+                  {section.icon}
+                </span>
+                <span>
+                  <span style={styles.navLabel}>{section.label}</span>
+                  <span style={styles.navDetail}>{section.detail}</span>
+                </span>
+              </button>
+            );
+          })}
         </aside>
 
-        <section style={styles.content}>
+        <section style={styles.content} aria-label="Settings content">
           {activeSection === "profile" && (
             <form onSubmit={handleSave}>
-              <h2 style={styles.sectionTitle}>Profile information</h2>
-              <p style={styles.description}>Update your personal and contact details.</p>
+              <div style={styles.sectionHeader}>
+                <h2 style={styles.sectionTitle}>Profile information</h2>
+                <p style={styles.description}>Keep your personal and contact details up to date.</p>
+              </div>
               <div style={styles.fieldGrid}>
                 <label style={styles.field}>
                   <span style={styles.label}>Full name</span>
                   <input
                     style={styles.input}
                     value={profile.name}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
                     onChange={(event) => setProfile({ ...profile, name: event.target.value })}
                   />
                 </label>
@@ -78,6 +112,8 @@ const Settings = () => {
                     type="email"
                     style={styles.input}
                     value={profile.email}
+                    placeholder="you@example.com"
+                    autoComplete="email"
                     onChange={(event) => setProfile({ ...profile, email: event.target.value })}
                   />
                 </label>
@@ -87,22 +123,28 @@ const Settings = () => {
                     type="tel"
                     style={styles.input}
                     value={profile.phone}
+                    placeholder="(555) 000-0000"
+                    autoComplete="tel"
                     onChange={(event) => setProfile({ ...profile, phone: event.target.value })}
                   />
                 </label>
               </div>
-              <button type="submit" style={styles.primaryButton}>Save changes</button>
+              <div style={styles.actionRow}>
+                <button type="submit" style={styles.primaryButton}>Save changes</button>
+              </div>
             </form>
           )}
 
           {activeSection === "notifications" && (
             <div>
-              <h2 style={styles.sectionTitle}>Notification preferences</h2>
-              <p style={styles.description}>Choose what you would like to be notified about.</p>
+              <div style={styles.sectionHeader}>
+                <h2 style={styles.sectionTitle}>Notification preferences</h2>
+                <p style={styles.description}>Choose the updates you want to receive.</p>
+              </div>
               {[
-                ["appointments", "Appointment reminders", "Reminders before upcoming appointments."],
-                ["prescriptions", "Prescription updates", "Alerts when prescriptions are created or changed."],
-                ["reports", "Lab and medical reports", "Notifications when new reports are available."],
+                ["appointments", "Appointment reminders", "Receive reminders before upcoming appointments."],
+                ["prescriptions", "Prescription updates", "Get alerts when prescriptions are created or changed."],
+                ["reports", "Lab and medical reports", "Be notified when new reports become available."],
               ].map(([key, title, description]) => (
                 <div key={key} style={styles.toggleRow}>
                   <div>
@@ -117,32 +159,62 @@ const Settings = () => {
                     onClick={() => setNotifications({ ...notifications, [key]: !notifications[key] })}
                     style={notifications[key] ? { ...styles.switch, ...styles.switchOn } : styles.switch}
                   >
-                    <span
-                      style={notifications[key] ? { ...styles.switchThumb, ...styles.switchThumbOn } : styles.switchThumb}
-                    />
+                    <span style={notifications[key] ? { ...styles.switchThumb, ...styles.switchThumbOn } : styles.switchThumb} />
                   </button>
                 </div>
               ))}
-              <button type="button" style={styles.primaryButton} onClick={handleSave}>Save preferences</button>
+              <div style={styles.actionRow}>
+                <button type="button" style={styles.primaryButton} onClick={handleSave}>Save preferences</button>
+              </div>
             </div>
           )}
 
           {activeSection === "security" && (
             <div>
-              <h2 style={styles.sectionTitle}>Security</h2>
-              <p style={styles.description}>Manage password and account security options.</p>
-              <form onSubmit={handleSave}>
-                <div style={styles.fieldGrid}>
+              <div style={styles.sectionHeader}>
+                <h2 style={styles.sectionTitle}>Password & security</h2>
+                <p style={styles.description}>Update your password to keep your account secure.</p>
+              </div>
+              <form onSubmit={handlePasswordUpdate}>
+                <div style={styles.securityFields}>
                   <label style={styles.field}>
                     <span style={styles.label}>Current password</span>
-                    <input type="password" style={styles.input} placeholder="Enter current password" />
+                    <input
+                      type="password"
+                      style={styles.input}
+                      value={passwords.current}
+                      autoComplete="current-password"
+                      placeholder="Enter current password"
+                      onChange={(event) => setPasswords({ ...passwords, current: event.target.value })}
+                    />
                   </label>
                   <label style={styles.field}>
                     <span style={styles.label}>New password</span>
-                    <input type="password" style={styles.input} placeholder="Enter new password" />
+                    <input
+                      type="password"
+                      style={styles.input}
+                      value={passwords.next}
+                      autoComplete="new-password"
+                      placeholder="Minimum 8 characters"
+                      onChange={(event) => setPasswords({ ...passwords, next: event.target.value })}
+                    />
+                  </label>
+                  <label style={styles.field}>
+                    <span style={styles.label}>Confirm new password</span>
+                    <input
+                      type="password"
+                      style={styles.input}
+                      value={passwords.confirm}
+                      autoComplete="new-password"
+                      placeholder="Re-enter new password"
+                      onChange={(event) => setPasswords({ ...passwords, confirm: event.target.value })}
+                    />
                   </label>
                 </div>
-                <button type="submit" style={styles.primaryButton}>Update password</button>
+                {passwordError && <p role="alert" style={styles.error}>{passwordError}</p>}
+                <div style={styles.actionRow}>
+                  <button type="submit" style={styles.primaryButton}>Update password</button>
+                </div>
               </form>
             </div>
           )}

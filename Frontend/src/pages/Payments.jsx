@@ -1,18 +1,55 @@
-import React, { useMemo, useState } from 'react';
+/*
+ * Medical Management System - Payments Page
+ * @file Payments.jsx
+ * @description Component for managing and displaying payments.
+ * Payments page component
+ * @component
+ */
+import React, { useEffect, useMemo, useState } from 'react';
 
-const initialPayments = [
-    { id: 'INV-1048', patient: 'Emma Wilson', service: 'General consultation', date: '2025-06-18', amount: 125, status: 'Paid', method: 'Card' },
-    { id: 'INV-1047', patient: 'Michael Brown', service: 'Laboratory test', date: '2025-06-17', amount: 84, status: 'Paid', method: 'Insurance' },
-    { id: 'INV-1046', patient: 'Olivia Davis', service: 'Dental care', date: '2025-06-16', amount: 210, status: 'Pending', method: '—' },
-    { id: 'INV-1045', patient: 'James Miller', service: 'Physiotherapy', date: '2025-06-15', amount: 160, status: 'Paid', method: 'Cash' },
-    { id: 'INV-1044', patient: 'Sophia Taylor', service: 'Prescription', date: '2025-06-14', amount: 48, status: 'Overdue', method: '—' },
-];
+const API_URL = `${import.meta.env.VITE_API_URL || ''}/api/payments`;
+
+const normalizePayment = (payment) => ({
+    id: payment.id || payment._id || payment.invoiceId || '—',
+    patient: payment.patient || payment.patientName || 'Unknown patient',
+    service: payment.service || '—',
+    date: (payment.date || payment.createdAt || '').toString().slice(0, 10),
+    amount: Number(payment.amount) || 0,
+    status: payment.status || 'Pending',
+    method: payment.method || '—',
+});
 
 const Payments = () => {
-    const [payments, setPayments] = useState(initialPayments);
+    const [payments, setPayments] = useState([]);
     const [query, setQuery] = useState('');
     const [status, setStatus] = useState('All');
     const [showModal, setShowModal] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const loadPayments = async () => {
+            setLoading(true);
+            setError('');
+            try {
+                const response = await fetch(API_URL, { signal: controller.signal });
+                if (!response.ok) throw new Error('Unable to load payments');
+                const data = await response.json();
+                const records = Array.isArray(data) ? data : (data.payments || data.data || []);
+                setPayments(records.map(normalizePayment));
+            } catch (loadError) {
+                if (loadError.name !== 'AbortError') setError(loadError.message);
+            } finally {
+                if (!controller.signal.aborted) setLoading(false);
+            }
+        };
+
+        loadPayments();
+        return () => controller.abort();
+    }, []);
 
     const filteredPayments = useMemo(() => payments.filter((payment) => {
         const matchesQuery = `${payment.id} ${payment.patient} ${payment.service}`
@@ -28,24 +65,39 @@ const Payments = () => {
         overdue: payments.filter((payment) => payment.status === 'Overdue').reduce((sum, payment) => sum + payment.amount, 0),
     }), [payments]);
 
-    const addPayment = (event) => {
-        event.preventEvent?.();
+    const addPayment = async (event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
         const amount = Number(form.get('amount'));
         if (!amount) return;
 
-        setPayments((current) => [{
-            id: `INV-${1049 + current.length - initialPayments.length}`,
+        const payload = {
             patient: form.get('patient'),
             service: form.get('service'),
-            date: new Date().toISOString().slice(0, 10),
             amount,
             status: form.get('status'),
             method: form.get('method'),
-        }, ...current]);
-        setShowModal(false);
-        event.currentTarget.reset();
+        };
+
+        setSaving(true);
+        setError('');
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            if (!response.ok) throw new Error('Unable to save payment');
+
+            const data = await response.json();
+            setPayments((current) => [normalizePayment(data.payment || data.data || data), ...current]);
+            setShowModal(false);
+            event.currentTarget.reset();
+        } catch (saveError) {
+            setError(saveError.message);
+        } finally {
+            setSaving(false);
+        }
     };
 
     const styles = `
@@ -55,6 +107,7 @@ const Payments = () => {
         .payments-header h1 { margin: 0 0 6px; font-size: 28px; }
         .payments-header p { margin: 0; color: #7a8499; }
         .primary-button { border: 0; border-radius: 8px; background: #3157d5; color: white; padding: 12px 16px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 14px rgba(49,87,213,.18); }
+        .primary-button:disabled { cursor: not-allowed; opacity: .65; }
         .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
         .summary-card { background: white; border: 1px solid #e8ecf4; border-radius: 12px; padding: 20px; }
         .summary-card span { display: block; color: #7a8499; font-size: 14px; margin-bottom: 10px; }
@@ -63,6 +116,7 @@ const Payments = () => {
         .toolbar { display: flex; gap: 12px; justify-content: space-between; margin-bottom: 14px; }
         .search { min-width: 280px; border: 1px solid #dde3ee; border-radius: 8px; background: white; padding: 10px 12px; outline: none; }
         .filter { border: 1px solid #dde3ee; border-radius: 8px; background: white; padding: 10px 12px; color: #4c566b; }
+        .error-message { margin-bottom: 14px; border: 1px solid #f1bfc3; border-radius: 8px; background: #fff1f2; color: #a82d36; padding: 11px 13px; }
         .table-card { overflow: hidden; border: 1px solid #e8ecf4; border-radius: 12px; background: white; }
         table { width: 100%; border-collapse: collapse; }
         th { background: #fafbfe; color: #7a8499; font-size: 12px; text-align: left; text-transform: uppercase; letter-spacing: .04em; padding: 13px 16px; }
@@ -101,6 +155,8 @@ const Payments = () => {
                     <button className="primary-button" type="button" onClick={() => setShowModal(true)}>+ Add payment</button>
                 </header>
 
+                {error && <div className="error-message" role="alert">{error}</div>}
+
                 <section className="summary-grid" aria-label="Payment summary">
                     <article className="summary-card"><span>Total received</span><strong>${totals.received.toLocaleString()}</strong><small>Paid transactions</small></article>
                     <article className="summary-card"><span>Pending</span><strong>${totals.pending.toLocaleString()}</strong><small>Awaiting payment</small></article>
@@ -116,7 +172,9 @@ const Payments = () => {
                     </div>
 
                     <div className="table-card">
-                        {filteredPayments.length ? (
+                        {loading ? (
+                            <div className="empty">Loading payments…</div>
+                        ) : filteredPayments.length ? (
                             <table>
                                 <thead><tr><th>Invoice</th><th>Patient</th><th>Service</th><th>Date</th><th>Amount</th><th>Status</th><th>Method</th></tr></thead>
                                 <tbody>
@@ -125,7 +183,7 @@ const Payments = () => {
                                             <td className="invoice">{payment.id}</td>
                                             <td className="patient"><strong>{payment.patient}</strong><small>Patient</small></td>
                                             <td>{payment.service}</td>
-                                            <td>{new Date(`${payment.date}T00:00:00`).toLocaleDateString()}</td>
+                                            <td>{payment.date ? new Date(`${payment.date}T00:00:00`).toLocaleDateString() : '—'}</td>
                                             <td><strong>${payment.amount.toLocaleString()}</strong></td>
                                             <td><span className={`status status-${payment.status.toLowerCase()}`}>{payment.status}</span></td>
                                             <td>{payment.method}</td>
@@ -133,7 +191,7 @@ const Payments = () => {
                                     ))}
                                 </tbody>
                             </table>
-                        ) : <div className="empty">No payments match your search.</div>}
+                        ) : <div className="empty">No payments found.</div>}
                     </div>
                 </section>
             </div>
@@ -150,7 +208,7 @@ const Payments = () => {
                                 <label className="field">Status<select name="status"><option>Paid</option><option>Pending</option><option>Overdue</option></select></label>
                                 <label className="field full">Payment method<select name="method"><option>Card</option><option>Cash</option><option>Insurance</option><option>Bank transfer</option></select></label>
                             </div>
-                            <div className="modal-actions"><button className="secondary-button" type="button" onClick={() => setShowModal(false)}>Cancel</button><button className="primary-button" type="submit">Save payment</button></div>
+                            <div className="modal-actions"><button className="secondary-button" type="button" onClick={() => setShowModal(false)}>Cancel</button><button className="primary-button" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save payment'}</button></div>
                         </form>
                     </div>
                 </div>

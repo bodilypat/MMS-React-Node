@@ -1,31 +1,41 @@
 /*
  * Prescriptions page component
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const Prescriptions = () => {
     const [prescriptions, setPrescriptions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const activeRequest = useRef(null);
 
     const loadPrescriptions = useCallback(async (signal) => {
         setLoading(true);
         setError('');
 
         try {
-            const response = await fetch('/api/prescriptions', { signal });
+            const response = await fetch('/api/prescriptions', {
+                signal,
+                headers: { Accept: 'application/json' },
+            });
+
             if (!response.ok) {
-                throw new Error('Unable to load prescriptions. Please try again.');
+                throw new Error(
+                    response.status === 401
+                        ? 'Please sign in to view your prescriptions.'
+                        : 'Unable to load prescriptions. Please try again.'
+                );
             }
 
             const result = await response.json();
             const records = Array.isArray(result)
                 ? result
-                : result.prescriptions ?? result.data ?? [];
+                : result.prescriptions ?? result.data ?? null;
 
             if (!Array.isArray(records)) {
                 throw new Error('The prescriptions response was invalid.');
             }
+
             setPrescriptions(records);
         } catch (requestError) {
             if (requestError.name !== 'AbortError') {
@@ -38,14 +48,32 @@ const Prescriptions = () => {
 
     useEffect(() => {
         const controller = new AbortController();
+        activeRequest.current = controller;
         loadPrescriptions(controller.signal);
-        return () => controller.abort();
+
+        return () => {
+            controller.abort();
+            activeRequest.current = null;
+        };
     }, [loadPrescriptions]);
+
+    const retry = () => {
+        activeRequest.current?.abort();
+        const controller = new AbortController();
+        activeRequest.current = controller;
+        loadPrescriptions(controller.signal);
+    };
 
     const formatDate = (value) => {
         if (!value) return 'Not provided';
         const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? 'Not provided' : date.toLocaleDateString();
+        return Number.isNaN(date.getTime())
+            ? 'Not provided'
+            : date.toLocaleDateString(undefined, {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+              });
     };
 
     return (
@@ -61,24 +89,35 @@ const Prescriptions = () => {
                 ) : error ? (
                     <div role="alert">
                         <p>{error}</p>
-                        <button type="button" onClick={() => loadPrescriptions()}>
+                        <button type="button" onClick={retry}>
                             Try again
                         </button>
                     </div>
                 ) : prescriptions.length === 0 ? (
                     <p>No prescriptions found.</p>
                 ) : (
-                    <ul>
-                        {prescriptions.map((prescription, index) => (
-                            <li key={prescription.id ?? prescription._id ?? index}>
-                                <h2>{prescription.medicationName ?? prescription.name ?? 'Prescription'}</h2>
-                                {prescription.dosage && <p>Dosage: {prescription.dosage}</p>}
-                                {prescription.instructions && <p>{prescription.instructions}</p>}
-                                <p>Status: {prescription.status ?? 'Not provided'}</p>
-                                <p>Prescribed: {formatDate(prescription.prescribedAt ?? prescription.date)}</p>
-                            </li>
-                        ))}
-                    </ul>
+                    <>
+                        <p>{prescriptions.length} prescription{prescriptions.length === 1 ? '' : 's'}</p>
+                        <ul>
+                            {prescriptions.map((prescription, index) => {
+                                const medicationName = prescription.medicationName
+                                    ?? prescription.name
+                                    ?? 'Prescription';
+                                const prescribedDate = prescription.prescribedAt
+                                    ?? prescription.date;
+
+                                return (
+                                    <li key={prescription.id ?? prescription._id ?? index}>
+                                        <h2>{medicationName}</h2>
+                                        {prescription.dosage && <p>Dosage: {prescription.dosage}</p>}
+                                        {prescription.instructions && <p>{prescription.instructions}</p>}
+                                        <p>Status: {prescription.status || 'Not provided'}</p>
+                                        <p>Prescribed: {formatDate(prescribedDate)}</p>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </>
                 )}
             </section>
         </main>

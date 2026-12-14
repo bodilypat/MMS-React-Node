@@ -1,24 +1,39 @@
-/* 
+/*
  * Billing page component
  */
 import React from 'react';
+
 const Billing = ({ invoices = [], loading = false, error = '', onAddInvoice }) => {
     const records = Array.isArray(invoices)
         ? invoices.filter((invoice) => invoice && typeof invoice === 'object')
         : [];
     const errorMessage = typeof error === 'string' ? error : error?.message;
-    
+
     const formatDate = (value) => {
         if (!value) return 'Not set';
 
         const date = new Date(value);
         return Number.isNaN(date.getTime())
-            ? value
+            ? String(value)
             : date.toLocaleDateString(undefined, {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric'
             });
+    };
+
+    const formatAmount = (value) => {
+        if (value === null || value === undefined || value === '') return 'Not set';
+
+        const numericAmount = Number(value);
+        if (Number.isFinite(numericAmount)) {
+            return numericAmount.toLocaleString(undefined, {
+                style: 'currency',
+                currency: 'USD'
+            });
+        }
+
+        return String(value);
     };
 
     return (
@@ -47,13 +62,15 @@ const Billing = ({ invoices = [], loading = false, error = '', onAddInvoice }) =
                     <div>
                         <h2 id="billing-list-title">Invoices</h2>
                         {!loading && !errorMessage && (
-                            <p>{records.length} {records.length === 1 ? 'invoice' : 'invoices'} available</p>
+                            <p aria-live="polite">
+                                {records.length} {records.length === 1 ? 'invoice' : 'invoices'} available
+                            </p>
                         )}
                     </div>
                 </div>
 
                 {loading ? (
-                    <div className="billing-state" role="status">
+                    <div className="billing-state" role="status" aria-live="polite">
                         <span className="loading-spinner" aria-hidden="true" />
                         <p>Loading invoices…</p>
                     </div>
@@ -77,6 +94,9 @@ const Billing = ({ invoices = [], loading = false, error = '', onAddInvoice }) =
                         {records.map((invoice, index) => {
                             const title = invoice.title || invoice.invoiceName || 'Unnamed invoice';
                             const status = invoice.status || 'Pending';
+                            const statusClass = String(status)
+                                .toLowerCase()
+                                .replace(/[^a-z0-9]+/g, '-');
 
                             return (
                                 <article
@@ -88,7 +108,12 @@ const Billing = ({ invoices = [], loading = false, error = '', onAddInvoice }) =
                                             <h3>{title}</h3>
                                             {invoice.patientName && <p>Patient: {invoice.patientName}</p>}
                                         </div>
-                                        <span className="billing-status">{status}</span>
+                                        <span
+                                            className={`billing-status billing-status-${statusClass}`}
+                                            aria-label={`Status: ${status}`}
+                                        >
+                                            {status}
+                                        </span>
                                     </div>
 
                                     {invoice.description && (
@@ -102,10 +127,12 @@ const Billing = ({ invoices = [], loading = false, error = '', onAddInvoice }) =
                                                 <dd>{invoice.category}</dd>
                                             </div>
                                         )}
-                                        {invoice.amount && (
+                                        {invoice.amount !== null &&
+                                            invoice.amount !== undefined &&
+                                            invoice.amount !== '' && (
                                             <div>
                                                 <dt>Amount</dt>
-                                                <dd>{invoice.amount}</dd>
+                                                <dd>{formatAmount(invoice.amount)}</dd>
                                             </div>
                                         )}
                                         <div>
