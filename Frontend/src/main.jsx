@@ -1,64 +1,18 @@
-/* ******************* */
-/* File: #src/main.jsx */
-/* ******************* */
+/* 
+ * Entry point for the Medical Management System React application
+ */
 
-import React, { useState } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './styles/style.css';
 
-const patients = [
-	{ name: 'Olivia Rhye', id: 'PT-1042', reason: 'Annual checkup', time: '09:00 AM', status: 'Checked in' },
-	{ name: 'Phoenix Baker', id: 'PT-1038', reason: 'Cardiology follow-up', time: '09:30 AM', status: 'Upcoming' },
-	{ name: 'Lana Steiner', id: 'PT-1031', reason: 'Routine consultation', time: '10:15 AM', status: 'Upcoming' },
-	{ name: 'Demi Wilkinson', id: 'PT-1026', reason: 'Blood pressure review', time: '08:30 AM', status: 'Completed' },
-];
+const rootElement = document.getElementById('root');
 
-function App() {
-	const [search, setSearch] = useState('');
-	const [showAdd, setShowAdd] = useState(false);
-	const [message, setMessage] = useState('');
-	const filtered = patients.filter((patient) => `${patient.name} ${patient.id} ${patient.reason}`.toLowerCase().includes(search.toLowerCase()));
-	const notify = (text) => { setMessage(text); window.setTimeout(() => setMessage(''), 2800); };
-
-	return <>
-		<style>{`
-			*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#1d2c43;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:238px;background:#fff;border-right:1px solid #e8edf3;padding:25px 15px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;padding:0 11px 36px;color:#173d70;font-weight:750;font-size:17px}.logo{width:34px;height:34px;background:#eaf3ff;color:#2878ce;border-radius:10px;display:grid;place-items:center;font-size:21px}.section-label{font-size:10px;letter-spacing:1.2px;font-weight:700;color:#9aa5b4;padding:0 12px;margin:8px 0 10px}.nav{border:0;background:none;color:#67758a;border-radius:8px;text-align:left;padding:11px 12px;margin:2px 0;display:flex;align-items:center;gap:12px;font-size:13px}.nav.active{background:#edf5ff;color:#2876c4;font-weight:650}.nav i{width:18px;font-style:normal;text-align:center;font-size:16px}.profile{margin-top:auto;border-top:1px solid #edf0f4;padding:18px 8px 0;display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dcecff;color:#276bad;font-weight:700}.profile small{display:block;color:#98a2b3;margin-top:3px}main{width:min(1420px,100%);margin:0 auto;padding:30px 40px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.muted{color:#8b97a8;font-size:12px;margin-bottom:7px}h1{font-size:25px;letter-spacing:-.5px;margin:0}.actions{display:flex;align-items:center;gap:12px}.date{background:#fff;border:1px solid #e6ebf1;border-radius:8px;color:#586a82;padding:11px 13px;font-size:12px}.bell{position:relative;width:39px;height:39px;background:white;border:1px solid #e6ebf1;border-radius:9px;color:#63738a;font-size:17px}.bell:after{content:'';position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#ef6461}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:21px}.welcome h2{font-size:20px;margin:0 0 6px}.welcome p{margin:0;color:#8793a3;font-size:13px}.primary{border:0;border-radius:8px;padding:11px 15px;color:#fff;background:#2878d0;font-size:12px;font-weight:650;box-shadow:0 3px 7px #2878d033}.primary:hover{background:#216ab9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:21px}.card{background:white;border:1px solid #edf0f4;border-radius:11px}.stat{padding:18px 20px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#7c899a;font-size:12px}.stat-icon{width:33px;height:33px;background:#eff6ff;color:#347dc5;border-radius:9px;display:grid;place-items:center;font-size:16px}.value{font-size:25px;font-weight:700;margin-top:13px;letter-spacing:-.5px}.note{font-size:11px;color:#939eac;margin-top:5px}.green{color:#20a477;font-weight:650}.columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,.8fr);gap:17px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h3{font-size:15px;margin:0}.hint{font-size:11px;color:#99a3b1;margin-top:5px}.search{width:205px;border:1px solid #e5eaf0;border-radius:7px;padding:9px 11px;font-size:11px;outline:0}.search:focus,input:focus{border-color:#75a9df}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:495px;text-align:left}th{color:#98a2b3;font-size:10px;font-weight:600;padding:11px 9px;border-bottom:1px solid #eef1f5}td{color:#4d5d73;font-size:11px;padding:13px 9px;border-bottom:1px solid #f0f2f5}tbody tr:last-child td{border:0}.pname{font-weight:650;color:#2a3d57}.pid{font-size:10px;color:#9aa5b4;margin-top:4px}.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;white-space:nowrap}.checked{color:#168a65;background:#e9f8f2}.upcoming{color:#3478bf;background:#edf5ff}.completed{color:#717c8b;background:#f1f3f6}.link{border:0;background:none;color:#2878d0;font-size:12px;font-weight:600}.table-foot{display:flex;justify-content:space-between;border-top:1px solid #f0f2f5;padding-top:13px;margin-top:4px;color:#98a2b3;font-size:10px}.appointment{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid #f0f2f5}.appointment:last-child{border:0}.time{width:61px;flex-shrink:0;color:#8793a3;font-size:10px;padding-top:2px}.line{width:3px;background:#d7eaff;border-radius:5px;position:relative}.line:before{content:'';position:absolute;top:3px;left:-3px;width:9px;height:9px;border-radius:50%;background:#4d95dc}.aname{font-size:11px;font-weight:650;color:#354861}.detail{font-size:10px;color:#929cab;margin-top:5px}.empty{text-align:center;color:#8995a5;padding:28px}.toast{position:fixed;right:22px;bottom:22px;background:#173d70;color:#fff;padding:12px 17px;border-radius:8px;font-size:12px;box-shadow:0 8px 25px #172b4d33}.backdrop{position:fixed;inset:0;background:#12213b66;display:grid;place-items:center;padding:20px;z-index:2}.modal{width:min(410px,100%);background:#fff;border-radius:12px;padding:24px;box-shadow:0 15px 50px #10203933}.modal h3{margin:0 0 7px;font-size:18px}.modal p{font-size:12px;color:#8793a3;margin:0 0 18px}.modal label{display:block;font-size:11px;color:#53657d;margin:13px 0 6px}.field{width:100%;padding:10px;border:1px solid #e1e6ed;border-radius:7px;outline:0;font-size:12px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.secondary{background:#fff;color:#64748b;border:1px solid #e1e6ed;border-radius:7px;padding:10px 14px;font-size:12px}@media(max-width:1000px){main{padding:25px}.sidebar{width:210px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:650px){.sidebar{width:58px;padding:20px 8px;align-items:center}.brand{padding:0 0 28px}.brand-name,.section-label,.nav span,.profile>div:last-child{display:none}.nav{width:40px;justify-content:center;padding:11px 0}.nav i{width:auto}.profile{padding:12px 0 0}main{padding:21px 13px}.top{margin-bottom:25px}.date{display:none}.stats{gap:9px}.stat{padding:13px}.value{font-size:21px}.welcome{gap:10px;align-items:flex-start}.welcome .primary{white-space:nowrap;padding:10px}.panel{padding:14px}.panel-head{align-items:flex-start;flex-direction:column;gap:11px}.search{width:100%}}
-		`}</style>
-		<div className="app">
-			<aside className="sidebar">
-				<div className="brand"><span className="logo">✚</span><span className="brand-name">MediCare <span style={{ color: '#7794b6', fontWeight: 500 }}>· HMS</span></span></div>
-				<div className="section-label">WORKSPACE</div>
-				<button className="nav active"><i>▦</i><span>Overview</span></button>
-				<button className="nav" onClick={() => document.getElementById('patients')?.scrollIntoView({ behavior: 'smooth' })}><i>♙</i><span>Patients</span></button>
-				<button className="nav" onClick={() => document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' })}><i>▣</i><span>Appointments</span></button>
-				<button className="nav" onClick={() => notify('Billing workspace is not available in this demo.')}><i>▤</i><span>Billing</span></button>
-				<div className="section-label" style={{ marginTop: 27 }}>MANAGEMENT</div>
-				<button className="nav" onClick={() => notify('Reports are being prepared.')}><i>▥</i><span>Reports</span></button>
-				<button className="nav" onClick={() => notify('Settings are not available in this demo.')}><i>⚙</i><span>Settings</span></button>
-				<div className="profile"><div className="avatar">JD</div><div>Dr. James Doe<small>Administrator</small></div></div>
-			</aside>
-			<main>
-				<header className="top"><div><div className="muted">Tuesday, October 24, 2024</div><h1>Dashboard</h1></div><div className="actions"><div className="date">▣ &nbsp; Today, Oct 24</div><button className="bell" aria-label="Notifications" onClick={() => notify('You’re all caught up.')}>♧</button><div className="avatar">JD</div></div></header>
-				<section className="welcome"><div><h2>Good morning, Dr. Doe 👋</h2><p>Here’s what’s happening at your clinic today.</p></div><button className="primary" onClick={() => setShowAdd(true)}>＋ &nbsp; Add patient</button></section>
-				<section className="stats" aria-label="Clinic statistics">
-					<div className="card stat"><div className="stat-top">Total patients <span className="stat-icon">♙</span></div><div className="value">1,284</div><div className="note"><span className="green">↑ 8.2%</span> &nbsp;from last month</div></div>
-					<div className="card stat"><div className="stat-top">Appointments today <span className="stat-icon">▣</span></div><div className="value">24</div><div className="note"><span className="green">↑ 4</span> &nbsp;from yesterday</div></div>
-					<div className="card stat"><div className="stat-top">Available beds <span className="stat-icon">▱</span></div><div className="value">18 <span style={{ fontSize: 13, color: '#929cab', fontWeight: 500 }}>/ 32</span></div><div className="note">56% occupancy rate</div></div>
-					<div className="card stat"><div className="stat-top">Pending reports <span className="stat-icon">▤</span></div><div className="value">7</div><div className="note">Requires your attention</div></div>
-				</section>
-				<section className="columns">
-					<div className="card panel" id="patients"><div className="panel-head"><div><h3>Recent patients</h3><div className="hint">Manage patient visits and records</div></div><input className="search" aria-label="Search patients" placeholder="⌕  Search patients..." value={search} onChange={(event) => setSearch(event.target.value)} /></div>
-						<div className="table-wrap"><table><thead><tr><th>PATIENT</th><th>AGE</th><th>VISIT REASON</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>{filtered.length ? filtered.map((patient, index) => <tr key={patient.id}><td><div className="pname">{patient.name}</div><div className="pid">{patient.id}</div></td><td>{[32, 45, 28, 56][index] ?? '—'}</td><td>{patient.reason}</td><td>{patient.time}</td><td><span className={`badge ${patient.status.toLowerCase().replace(' ', '-')}`}>{patient.status}</span></td></tr>) : <tr><td colSpan="5" className="empty">No patients match your search.</td></tr>}</tbody></table></div>
-						<div className="table-foot"><span>Showing {filtered.length} of {patients.length} patients</span><button className="link" onClick={() => notify('Showing all patient records.')}>View all patients →</button></div>
-					</div>
-					<div className="card panel" id="schedule"><div className="panel-head"><div><h3>Today's schedule</h3><div className="hint">Your upcoming appointments</div></div><button className="link" onClick={() => notify('You’re viewing today’s schedule.')}>View calendar →</button></div>
-						{patients.filter((patient) => patient.status !== 'Completed').map((patient) => <div className="appointment" key={patient.id}><div className="time">{patient.time}</div><div className="line"/><div><div className="aname">{patient.name}</div><div className="detail">{patient.reason}</div></div></div>)}
-					</div>
-				</section>
-			</main>
-		</div>
-		{message && <div className="toast" role="status">{message}</div>}
-		{showAdd && <div className="backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowAdd(false); }}><form className="modal" onSubmit={(event) => { event.preventDefault(); const name = new FormData(event.currentTarget).get('name'); setShowAdd(false); notify(`${name} added to the patient list.`); }}><h3>Add a patient</h3><p>Enter the patient's details to get started.</p><label htmlFor="patient-name">Full name</label><input className="field" id="patient-name" name="name" required autoFocus placeholder="e.g. Alex Morgan"/><label htmlFor="patient-age">Age</label><input className="field" id="patient-age" name="age" type="number" min="0" max="120" placeholder="Age"/><label htmlFor="patient-reason">Visit reason</label><input className="field" id="patient-reason" name="reason" placeholder="General consultation"/><div className="modal-actions"><button type="button" className="secondary" onClick={() => setShowAdd(false)}>Cancel</button><button type="submit" className="primary">Add patient</button></div></form></div>}
-	</>;
+if (rootElement) {
+	createRoot(rootElement).render(
+		<StrictMode>
+			<App />
+		</StrictMode>,
+	);
 }
-
-createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
