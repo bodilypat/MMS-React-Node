@@ -1,1 +1,238 @@
+/*
+ * Reports module styles
+ * src/modules/reports/styles/reports.css
+ */
+
+.reports-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.reports-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.reports-header h1,
+.reports-header h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.reports-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reports-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.reports-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reports-filters input,
+.reports-filters select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+}
+
+.reports-filters input:focus,
+.reports-filters select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.report-card,
+.reports-summary,
+.reports-table-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.reports-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.summary-item {
+  padding: 16px;
+  background: #ffffff;
+}
+
+.summary-item span {
+  display: block;
+  margin-bottom: 6px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.summary-item strong {
+  color: #111827;
+  font-size: 22px;
+}
+
+.reports-table-wrapper {
+  overflow-x: auto;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.reports-table th,
+.reports-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.reports-table th {
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 700;
+}
+
+.reports-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.reports-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.report-status,
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.report-status.completed,
+.status-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.report-status.pending,
+.status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.report-status.failed,
+.status-badge.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.reports-empty,
+.reports-loading,
+.reports-error {
+  padding: 32px 16px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.reports-error {
+  color: #b91c1c;
+}
+
+.reports-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.reports-pagination button,
+.reports-actions button,
+.reports-actions a {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.reports-actions button.primary,
+.reports-actions a.primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.reports-pagination button:disabled,
+.reports-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .reports-page {
+    padding: 16px;
+  }
+
+  .reports-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reports-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-table th,
+  .reports-table td {
+    padding: 10px;
+  }
+
+  .reports-pagination {
+    justify-content: center;
+  }
+}
 
