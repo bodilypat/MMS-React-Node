@@ -1,1 +1,246 @@
+/* Doctors module styles */
+
+.doctors-page,
+.doctor-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.doctors-header,
+.doctor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.doctors-header h1,
+.doctor-header h1,
+.doctor-details h2,
+.doctor-form h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.doctor-table-container {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.doctor-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.doctor-table th,
+.doctor-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.doctor-table th {
+  background: #f8fafc;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.doctor-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.doctor-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.doctor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doctor-form,
+.doctor-details {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.doctor-form form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-group,
+.doctor-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width,
+.doctor-form-group.full-width,
+.doctor-form-actions {
+  grid-column: 1 / -1;
+}
+
+.doctor-form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.doctor-form input,
+.doctor-form select,
+.doctor-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.doctor-form input:focus,
+.doctor-form select:focus,
+.doctor-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.doctor-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.doctor-btn,
+.btn-doctor {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.doctor-btn:hover,
+.btn-doctor:hover {
+  background: #1d4ed8;
+}
+
+.doctor-btn:active,
+.btn-doctor:active {
+  transform: translateY(1px);
+}
+
+.doctor-btn.secondary,
+.btn-doctor.secondary {
+  border-color: #d1d5db;
+  background: #ffffff;
+  color: #374151;
+}
+
+.doctor-btn.danger,
+.btn-doctor.danger {
+  background: #dc2626;
+}
+
+.doctor-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.doctor-detail-item {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.doctor-detail-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.doctor-detail-item span {
+  color: #111827;
+}
+
+.doctors-empty,
+.doctors-loading,
+.doctors-error {
+  padding: 32px 16px;
+  text-align: center;
+  color: #64748b;
+}
+
+.doctors-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .doctors-page,
+  .doctor-page {
+    padding: 16px;
+  }
+
+  .doctors-header,
+  .doctor-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-form form,
+  .doctor-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width,
+  .doctor-form-group.full-width,
+  .doctor-form-actions {
+    grid-column: 1;
+  }
+
+  .doctor-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .doctor-form-actions .doctor-btn,
+  .doctor-form-actions .btn-doctor {
+    width: 100%;
+  }
+}
 
