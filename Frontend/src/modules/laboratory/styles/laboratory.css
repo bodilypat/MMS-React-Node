@@ -1,1 +1,137 @@
+/*
+ * Laboratory module styles
+ * src/modules/laboratory/styles/laboratory.css
+ */
 
+.laboratory-container {
+	background: #f9fafb;
+	padding: 32px 24px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+	max-width: 900px;
+	margin: 32px auto;
+}
+
+.laboratory-header {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #1a237e;
+	margin-bottom: 24px;
+	letter-spacing: 0.5px;
+}
+
+.laboratory-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 24px;
+	background: #fff;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.laboratory-table th, .laboratory-table td {
+	padding: 14px 16px;
+	text-align: left;
+}
+
+.laboratory-table th {
+	background: #e3eafc;
+	color: #283593;
+	font-weight: 600;
+	border-bottom: 2px solid #c5cae9;
+}
+
+.laboratory-table tr:nth-child(even) {
+	background: #f4f6fb;
+}
+
+.laboratory-table tr:hover {
+	background: #e8eaf6;
+}
+
+.laboratory-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+
+.laboratory-form label {
+	font-weight: 500;
+	color: #3949ab;
+	margin-bottom: 6px;
+	display: block;
+}
+
+.laboratory-form input,
+.laboratory-form select,
+.laboratory-form textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #c5cae9;
+	border-radius: 6px;
+	font-size: 1rem;
+	background: #f5f7fa;
+	transition: border 0.2s;
+}
+
+.laboratory-form input:focus,
+.laboratory-form select:focus,
+.laboratory-form textarea:focus {
+	border-color: #3949ab;
+	outline: none;
+}
+
+.laboratory-btn {
+	background: #3949ab;
+	color: #fff;
+	border: none;
+	padding: 10px 24px;
+	border-radius: 6px;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.laboratory-btn:hover {
+	background: #283593;
+}
+
+.laboratory-status {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 12px;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+
+.laboratory-status.pending {
+	background: #fffde7;
+	color: #fbc02d;
+}
+
+.laboratory-status.completed {
+	background: #e8f5e9;
+	color: #388e3c;
+}
+
+.laboratory-status.cancelled {
+	background: #ffebee;
+	color: #d32f2f;
+}
+
+.laboratory-section-title {
+	font-size: 1.25rem;
+	color: #283593;
+	margin: 24px 0 12px 0;
+	font-weight: 600;
+}
+
+.laboratory-empty {
+	text-align: center;
+	color: #9fa8da;
+	font-size: 1.1rem;
+	margin: 32px 0;
+}
