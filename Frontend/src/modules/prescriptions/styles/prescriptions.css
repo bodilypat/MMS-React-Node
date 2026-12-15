@@ -1,1 +1,228 @@
+/*
+ * Prescriptions module styles
+ * src/modules/prescriptions/styles/prescriptions.css
+ */
+
+.prescriptions-page {
+  min-height: 100%;
+  padding: 1.5rem;
+  background: #f8fafc;
+}
+
+.prescriptions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.prescriptions-header h1,
+.prescriptions-header h2 {
+  margin: 0;
+  color: #1e293b;
+}
+
+.prescriptions-toolbar,
+.prescription-actions,
+.prescription-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.prescriptions-search,
+.prescription-filter {
+  min-width: 220px;
+}
+
+.prescriptions-search input,
+.prescription-form input,
+.prescription-form select,
+.prescription-form textarea,
+.prescription-filter select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 0.625rem 0.75rem;
+  outline: none;
+}
+
+.prescription-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.prescriptions-search input:focus,
+.prescription-form input:focus,
+.prescription-form select:focus,
+.prescription-form textarea:focus,
+.prescription-filter select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.prescriptions-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.prescriptions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prescriptions-table th,
+.prescriptions-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.prescriptions-table th {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.prescriptions-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.prescriptions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.prescription-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prescription-status.active,
+.prescription-status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.prescription-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.prescription-status.cancelled,
+.prescription-status.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.prescription-card,
+.prescription-form,
+.prescription-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.prescription-card,
+.prescription-details {
+  padding: 1.25rem;
+}
+
+.prescription-form {
+  padding: 1.5rem;
+}
+
+.prescription-form-grid,
+.prescription-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.prescription-form-field,
+.prescription-detail-item {
+  min-width: 0;
+}
+
+.prescription-form-field.full-width,
+.prescription-detail-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.prescription-form-field label,
+.prescription-detail-item label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.prescription-empty,
+.prescriptions-loading,
+.prescriptions-error {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.prescriptions-error {
+  color: #b91c1c;
+}
+
+.prescription-form-actions {
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .prescriptions-page {
+    padding: 1rem;
+  }
+
+  .prescriptions-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .prescriptions-toolbar,
+  .prescription-actions {
+    width: 100%;
+  }
+
+  .prescriptions-search,
+  .prescription-filter {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prescription-form-grid,
+  .prescription-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-form-field.full-width,
+  .prescription-detail-item.full-width {
+    grid-column: auto;
+  }
+
+  .prescriptions-table th,
+  .prescriptions-table td {
+    padding: 0.75rem;
+  }
+}
 
