@@ -4,8 +4,10 @@
  */
 
 const getPagination = (page = 1, limit = 10) => {
-  const currentPage = Math.max(Number.parseInt(page, 10) || 1, 1);
-  const pageSize = Math.max(Number.parseInt(limit, 10) || 10, 1);
+  const parsedPage = Number(page);
+  const parsedLimit = Number(limit);
+  const currentPage = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const pageSize = Number.isSafeInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
 
   return {
     page: currentPage,
@@ -15,20 +17,25 @@ const getPagination = (page = 1, limit = 10) => {
 };
 
 const getPagingData = (rows, totalItems, page, limit) => {
-  const total = Number(totalItems) || 0;
-  const totalPages = limit > 0 ? Math.ceil(total / limit) : 0;
+  const parsedPage = Number(page);
+  const parsedLimit = Number(limit);
+  const currentPage = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const pageSize = Number.isSafeInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
+  const parsedTotal = Number(totalItems);
+  const total = Number.isFinite(parsedTotal) && parsedTotal > 0 ? parsedTotal : 0;
+  const totalPages = Math.ceil(total / pageSize);
 
   return {
     data: rows,
     pagination: {
-      page,
-      limit,
+      page: currentPage,
+      limit: pageSize,
       totalItems: total,
       totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
+      hasNextPage: currentPage < totalPages,
+      hasPreviousPage: currentPage > 1,
     },
   };
 };
 
-module.exports = { getPagination, getPagingData };
+export { getPagination, getPagingData };

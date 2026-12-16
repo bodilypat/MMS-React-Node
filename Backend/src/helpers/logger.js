@@ -34,9 +34,7 @@ function log(level, ...values) {
     write(output);
 }
 
-module.exports = {
-    debug: (...values) => log('debug', ...values),
-    info: (...values) => log('info', ...values),
-    warn: (...values) => log('warn', ...values),
-    error: (...values) => log('error', ...values),
-};
+export const debug = (...values) => log('debug', ...values);
+export const info = (...values) => log('info', ...values);
+export const warn = (...values) => log('warn', ...values);
+export const error = (...values) => log('error', ...values);
