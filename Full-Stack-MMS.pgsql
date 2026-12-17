@@ -1,4 +1,3 @@
-
 medical-management-system/
 │
 ├── frontend/
@@ -239,15 +238,16 @@ medical-management-system/
 │   │   ├── config/
 │   │   │   ├── database.js
 │   │   │   ├── config.js
-│   │   │   └── environment.js
+│   │   │   └── cors.js
 │   │   │
 │   │   ├── routes/
 │   │   │   ├── index.js
 │   │   │   ├── auth.routes.js
+│   │   │   ├── dashboard.routes.js
 │   │   │   ├── patients.routes.js
 │   │   │   ├── doctors.routes.js
 │   │   │   ├── appointments.routes.js
-│   │   │   ├── medical-records.routes.js
+│   │   │   ├── medicalRecords.routes.js
 │   │   │   ├── prescriptions.routes.js
 │   │   │   ├── pharmacy.routes.js
 │   │   │   ├── inventory.routes.js
@@ -255,10 +255,12 @@ medical-management-system/
 │   │   │   ├── billing.routes.js
 │   │   │   ├── payments.routes.js
 │   │   │   ├── reports.routes.js
-│   │   │   └── users.routes.js
+│   │   │   ├── users.routes.js
+│   │   │   └── settings.routes.js
 │   │   │
 │   │   ├── controllers/
 │   │   │   ├── AuthController.js
+│   │   │   ├── DashboardController.js
 │   │   │   ├── PatientController.js
 │   │   │   ├── DoctorController.js
 │   │   │   ├── AppointmentController.js
@@ -270,7 +272,8 @@ medical-management-system/
 │   │   │   ├── BillingController.js
 │   │   │   ├── PaymentController.js
 │   │   │   ├── ReportController.js
-│   │   │   └── UserController.js
+│   │   │   ├── UserController.js
+│   │   │   └── SettingController.js
 │   │   │
 │   │   ├── services/
 │   │   │   ├── AuthService.js
@@ -287,66 +290,60 @@ medical-management-system/
 │   │   │   └── ReportService.js
 │   │   │
 │   │   ├── models/
-│   │   │   ├── BaseModel.js
+│   │   │   ├── index.js
 │   │   │   ├── User.js
 │   │   │   ├── Patient.js
 │   │   │   ├── Doctor.js
 │   │   │   ├── Appointment.js
 │   │   │   ├── MedicalRecord.js
 │   │   │   ├── Prescription.js
-│   │   │   ├── Medicine.js
+│   │   │   ├── Pharmacy.js
 │   │   │   ├── Inventory.js
 │   │   │   ├── Laboratory.js
-│   │   │   ├── Invoice.js
-│   │   │   └── Payment.js
+│   │   │   ├── Billing.js
+│   │   │   ├── Payment.js
+│   │   │   └── Setting.js
 │   │   │
 │   │   ├── middleware/
-│   │   │   ├── authMiddleware.js
-│   │   │   ├── roleMiddleware.js
-│   │   │   ├── errorMiddleware.js
-│   │   │   ├── validationMiddleware.js
-│   │   │   ├── rateLimitMiddleware.js
-│   │   │   └── auditMiddleware.js
+│   │   │   ├── auth.middleware.js
+│   │   │   ├── role.middleware.js
+│   │   │   ├── validate.middleware.js
+│   │   │   ├── error.middleware.js
+│   │   │   ├── rateLimit.middleware.js
+│   │   │   └── notFound.middleware.js
 │   │   │
 │   │   ├── validators/
-│   │   │   ├── authValidator.js
-│   │   │   ├── patientValidator.js
-│   │   │   ├── doctorValidator.js
-│   │   │   ├── appointmentValidator.js
-│   │   │   └── billingValidator.js
+│   │   │   ├── auth.validator.js
+│   │   │   ├── patient.validator.js
+│   │   │   ├── doctor.validator.js
+│   │   │   ├── appointment.validator.js
+│   │   │   └── prescription.validator.js
 │   │   │
-│   │   ├── utils/
+│   │   ├── helpers/
 │   │   │   ├── ApiResponse.js
 │   │   │   ├── ApiError.js
 │   │   │   ├── asyncHandler.js
-│   │   │   ├── logger.js
-│   │   │   └── pagination.js
+│   │   │   ├── pagination.js
+│   │   │   └── logger.js
 │   │   │
-│   │   └── constants/
-│   │       ├── roles.js
-│   │       └── statusCodes.js
-│   │
-│   ├── database/
-│   │   ├── migrations/
-│   │   ├── seeders/
-│   │   ├── schema.sql
-│   │   └── seeds.sql
+│   │   ├── utils/
+│   │   │   ├── password.js
+│   │   │   ├── token.js
+│   │   │   ├── date.js
+│   │   │   └── constants.js
+│   │   │
+│   │   └── database/
+│   │       ├── migrations/
+│   │       ├── seeders/
+│   │       └── schema.sql
 │   │
 │   ├── tests/
 │   │   ├── unit/
 │   │   ├── integration/
 │   │   └── api/
 │   │
+│   ├── logs/
 │   ├── .env
 │   ├── .env.example
+│   ├── .gitignore
 │   └── package.json
-│
-├── docs/
-│   ├── project-structure.md
-│   ├── database-design.md
-│   ├── api-documentation.md
-│   └── installation-guide.md
-│
-├── .gitignore
-├── README.md
-└── package.json
